@@ -1,41 +1,47 @@
-# Rosnnel Moncada · Diseño de sistemas digitales
+# Portafolio de Rosnnel Moncada
 
-Para encender un indicador cuando la temperatura de un recinto supera un límite establecido se requiere medir la temperatura, comparar el valor obtenido con el límite y modificar el estado de una salida. Al diseñar el sistema se debe establecer cómo se va a realizar cada una de estas operaciones y de qué manera se transfiere el resultado de una de ellas al circuito que realiza la siguiente.
+Este portafolio reúne mis diseños de procesadores RISC-V, sistemas en un chip, periféricos y redes neuronales en Verilog, así como sus aplicaciones en control digital y procesamiento de señales. En cada repositorio se incluyen la descripción del proyecto y los archivos que permiten reproducir las pruebas o consultar los resultados.
 
-La comparación se puede realizar mediante un circuito diseñado para tal fin o mediante una de las instrucciones de un programa. En los trabajos que se presentan a continuación se estudian ambas posibilidades. Para describir los circuitos se utiliza Verilog, un lenguaje que permite especificar el funcionamiento y la interconexión de los elementos de un sistema digital, simular su comportamiento y preparar su implementación en dispositivos de lógica programable (FPGA).
+## [RoSCore V7.03](https://github.com/Rosnnel/RoSCore)
 
-## Del programa al circuito que lo ejecuta
+RoSCore es un procesador RISC-V parametrizable y configurable que permite explorar la arquitectura de computadores mediante la simulación y la implementación en FPGA de un núcleo de 32 bits. Es posible seleccionar una o dos vías de ejecución y habilitar de manera independiente las extensiones M, Zba y Zbb.
 
-En un sistema programable, el procesador es el circuito encargado de leer, interpretar y ejecutar las instrucciones que conforman el programa. En [RoSCore V7.03](https://github.com/Rosnnel/RoSCore) se puede seguir, a partir de la suma de tres números, cómo se seleccionan los datos y en qué momento se dispone del resultado de cada operación. La posibilidad de configurar el procesador con una o dos vías de ejecución permite establecer en qué condiciones dos instrucciones se pueden ejecutar simultáneamente.
+La posibilidad de conservar el conjunto de instrucciones y modificar la cantidad de vías permite comparar la ejecución de un mismo programa en dos configuraciones del procesador. Los [cinco bancos de prueba](https://github.com/Rosnnel/RoSCore/tree/main/tb) se ejecutan con `make test`. En la [historia de RoSCore](https://github.com/Rosnnel/RoSCore/blob/main/HISTORIA.md) se puede seguir su desarrollo, iniciado en agosto de 2025, a partir de las descripciones que conservo desde febrero de 2026.
 
-Para incorporar la lectura de una medida y la escritura en una salida se requieren, además del procesador, memorias y circuitos de entrada y salida denominados periféricos. Al implementar estos elementos en un mismo circuito integrado se obtiene un sistema en un chip (SoC). En [RoSoC V7.03](https://github.com/Rosnnel/RoSoC) se retoma el ejemplo de las tres muestras para observar cómo se presenta su suma en un puerto digital y cómo se puede utilizar el promedio para controlar un indicador.
+## [RoSoC V7.03](https://github.com/Rosnnel/RoSoC)
 
-Ambos repositorios comparten los mismos archivos del procesador y los dieciséis perfiles de configuración. La selección del banco de pruebas depende de la parte del sistema que se desea observar. En la tabla se distingue la simulación de los circuitos de la consulta de las señales obtenidas en simulaciones anteriores.
+RoSoC es un sistema de interconexión de unidades funcionales que permite conectar el procesador RoSCore con las memorias de instrucciones y de datos, los periféricos y las unidades de procesamiento de señales. El conjunto se implementa en una misma FPGA y permite estudiar la arquitectura de un sistema en un chip.
 
-| Repositorio | Prueba que se puede realizar |
-|---|---|
-| [RoSCore](https://github.com/Rosnnel/RoSCore/tree/main/tb) | Con `make test` se ejecutan cinco bancos para el procesador y sus unidades aritméticas. |
-| [RoSoC](https://github.com/Rosnnel/RoSoC/tree/main/tb) | Con `make test` se ejecutan 33 bancos que incluyen memorias, buses, periféricos y pruebas de integración. |
-| [RoSoC IDE](https://github.com/Rosnnel/rosoc-ide) | Al abrir el visor local se pueden recorrer las capturas de SPI, PWM, UART y ejecución de instrucciones. |
+En los [33 bancos de prueba de RoSoC](https://github.com/Rosnnel/RoSoC/tree/main/tb) se comprueban tanto las unidades por separado como las transferencias que realiza el procesador al ejecutar un programa. Los bancos se ejecutan con `make test`. La [historia del sistema](https://github.com/Rosnnel/RoSoC/blob/main/HISTORIA.md) permite comparar la interconexión de las unidades funcionales en las veinte etapas documentadas.
 
-El desarrollo de RoSCore se inició en agosto de 2025. La primera copia conservada del procesador básico corresponde a febrero de 2026. La [evolución del núcleo](https://github.com/Rosnnel/RoSCore/blob/main/HISTORIA.md) y la [evolución del sistema](https://github.com/Rosnnel/RoSoC/blob/main/HISTORIA.md) permiten consultar veinte referencias, desde las primeras descripciones hasta la incorporación de M, Zba y Zbb en la versión configurable.
+## [ANN Modular](https://github.com/Rosnnel/ANN-Modular-Verilog)
 
-## Control digital y procesamiento de señales
+ANN Modular es una arquitectura de red neuronal artificial en punto fijo descrita en Verilog. La red tiene cinco entradas, diez neuronas en la capa oculta y una neurona de salida. Al disponer de una descripción independiente de cada tipo de neurona se puede estudiar la distribución de los multiplicadores, los sumadores y los registros que conservan los resultados parciales.
 
-Cuando se desea mantener una variable próxima a una referencia es importante conocer también cómo ha cambiado su valor. En la [red neuronal artificial (ANN)](https://github.com/Rosnnel/ANN-Modular-Verilog) se utilizan cinco entradas que reúnen información del error y de las acciones aplicadas en instantes anteriores. Las neuronas de la primera capa realizan en paralelo los productos de estos datos por sus respectivos pesos. Mediante 260 casos de prueba se comprueban el resultado y los diez ciclos de reloj que transcurren desde la aceptación de una muestra hasta la actualización de la salida.
+El banco de pruebas compara 260 resultados con los obtenidos mediante una expresión matemática y permite comprobar que la salida se actualiza diez ciclos de reloj después de aceptar una muestra.
 
-En la [comparación de dos controladores digitales](https://github.com/Rosnnel/buck-iir-vs-ann) se estudia la regulación de la tensión de salida de un convertidor reductor de corriente continua (*buck*). Al comparar el controlador basado en un filtro de respuesta infinita al impulso (IIR) con el basado en una red neuronal se puede observar cómo cambia el error absoluto medio al incluir o excluir la respuesta inicial del sistema.
+## Simulación y aplicaciones
 
-El instante de adquisición de una medida también incide en la interpretación de los resultados. Al [estimar la dirección de llegada de una señal acústica](https://github.com/Rosnnel/rosoc-acoustic-doa) se estudia la diferencia de tiempo con que una onda llega a dos micrófonos y el desfase adicional que se introduce al tomar las muestras de los dos canales de manera sucesiva.
+[RoSoC IDE](https://github.com/Rosnnel/rosoc-ide) es un visor de señales digitales que permite recorrer las capturas obtenidas durante la ejecución de instrucciones y el funcionamiento de los módulos SPI, PWM y UART. Se incluyen también los resultados de 19 prácticas.
 
-## Módulos de hardware y sistemas embebidos
+[RoSoC Acoustic DoA](https://github.com/Rosnnel/rosoc-acoustic-doa) es una aplicación que estima la dirección de llegada de una señal acústica mediante dos micrófonos. El cálculo tiene en cuenta la diferencia de tiempo que introduce la adquisición sucesiva de los dos canales.
 
-Para modificar la fracción de un periodo durante la cual una salida permanece activa se utiliza la [modulación por ancho de pulso (PWM)](https://github.com/Rosnnel/GenericPWM-Verilog). En el generador se puede establecer la relación entre la resolución con la que se ajusta la duración del pulso y la frecuencia máxima que se puede obtener para un reloj determinado.
+[La comparación de los controladores IIR y ANN](https://github.com/Rosnnel/buck-iir-vs-ann) es un estudio experimental de la regulación de la tensión de salida de un convertidor reductor de corriente continua. Se presentan seis parejas de ensayos que permiten comparar el error de regulación ante cambios de la tensión de entrada y de la carga.
 
-Al transmitir los bits de una palabra de manera sucesiva se debe indicar al receptor cuándo leer cada uno. En el [maestro de la interfaz serial SPI](https://github.com/Rosnnel/SPI-Master-Verilog) se pueden seleccionar los flancos de reloj utilizados para desplazar y muestrear los datos. Si el receptor requiere tiempo adicional para procesar cada palabra, las [memorias FIFO](https://github.com/Rosnnel/Generic-Synchronous-Asynchronous-FIFO-Memories) permiten conservar los datos pendientes en el orden en que se recibieron. Estos tres repositorios conservan la licencia CERN-OHL-S-2.0.
+## Módulos en Verilog
 
-En [Pupi](https://github.com/Rosnnel/pupi-esp32) se presenta una mascota electrónica cuyo comportamiento depende de las acciones del usuario y del tiempo transcurrido entre ellas. Se incluyen el programa desarrollado para el microcontrolador ESP32, la prueba del comportamiento de la mascota en el computador y el diseño de las piezas que conforman la carcasa.
+[GenericPWM](https://github.com/Rosnnel/GenericPWM-Verilog) es un generador de señales moduladas por ancho de pulso que permite obtener varias salidas sincronizadas con una misma frecuencia y ajustar de manera independiente el ciclo de trabajo de cada una.
 
-Las condiciones que se indican a continuación se aplican al texto de esta presentación. Cada proyecto incluye su propio archivo de licencia.
+[Generic Master SPI](https://github.com/Rosnnel/SPI-Master-Verilog) es un controlador de comunicación serial que permite seleccionar la polaridad y la fase del reloj, el orden de los bits y la transmisión en modo *full duplex* o *half duplex*.
+
+[SFIFO y AFIFO](https://github.com/Rosnnel/Generic-Synchronous-Asynchronous-FIFO-Memories) son dos memorias que permiten transferir datos en el orden en que fueron escritos. La primera se utiliza cuando los dos circuitos comparten el reloj y la segunda cuando funcionan con relojes independientes.
+
+Estos tres módulos conservan la licencia CERN-OHL-S-2.0.
+
+## Sistemas embebidos
+
+[Pupi](https://github.com/Rosnnel/pupi-esp32) es una mascota electrónica de bolsillo desarrollada con el microcontrolador ESP32. El proyecto comprende el programa que determina su comportamiento, la interfaz gráfica, la prueba del modelo en el computador y el diseño de la carcasa para impresión en 3D.
+
+Las siguientes condiciones se aplican al texto de este portafolio. Cada proyecto incluye su propia licencia.
 
 Diseño y desarrollo de Rosnnel Moncada. La [licencia de estudio individual](LICENSE) permite estudiar y modificar el material en privado. La docencia institucional que requiera autorización se ofrece mediante licencia de pago. El uso comercial se acuerda por separado.
