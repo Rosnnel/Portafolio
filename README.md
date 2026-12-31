@@ -4,15 +4,17 @@ Este portafolio reúne mis diseños de procesadores RISC-V, sistemas en un chip,
 
 ## [RoSCore V7.03](https://github.com/Rosnnel/RoSCore)
 
-RoSCore es un procesador RISC-V parametrizable y configurable que permite explorar la arquitectura de computadores mediante la simulación y la implementación en FPGA de un núcleo de 32 bits. Es posible seleccionar una o dos vías de ejecución y habilitar de manera independiente las extensiones M, Zba y Zbb.
+RoSCore es un procesador RISC-V parametrizable y configurable que permite explorar la arquitectura de computadores. En la versión 7.03 se puede habilitar sobre RV32I cualquier combinación de las extensiones M, Zba y Zbb. La primera incorpora las operaciones de multiplicación y división, la segunda facilita el cálculo de direcciones y la tercera incorpora operaciones de manipulación de bits.
 
-La posibilidad de conservar el conjunto de instrucciones y modificar la cantidad de vías permite comparar la ejecución de un mismo programa en dos configuraciones del procesador. Los [cinco bancos de prueba](https://github.com/Rosnnel/RoSCore/tree/main/tb) se ejecutan con `make test`. En la [historia de RoSCore](https://github.com/Rosnnel/RoSCore/blob/main/HISTORIA.md) se puede seguir su desarrollo, iniciado en agosto de 2025, a partir de las descripciones que conservo desde febrero de 2026.
+Cada una de las ocho combinaciones se puede implementar con una o dos vías de ejecución. Los [dieciséis perfiles](https://github.com/Rosnnel/RoSCore/tree/main/configs) permiten comparar la ejecución de un mismo programa en dos configuraciones del procesador conservando el conjunto de instrucciones. Los [cinco bancos de prueba](https://github.com/Rosnnel/RoSCore/tree/main/tb) se ejecutan con `make test`.
 
 ## [RoSoC V7.03](https://github.com/Rosnnel/RoSoC)
 
-RoSoC es un sistema de interconexión de unidades funcionales que permite conectar el procesador RoSCore con las memorias de instrucciones y de datos, los periféricos y las unidades de procesamiento de señales. El conjunto se implementa en una misma FPGA y permite estudiar la arquitectura de un sistema en un chip.
+RoSoC es un sistema de interconexión de unidades funcionales que permite integrar en una misma FPGA el procesador RoSCore, la memoria de instrucciones, la memoria de datos y los periféricos. Mediante el bus APB, el procesador accede a un puerto GPIO de 16 bits, dos temporizadores, seis salidas PWM, dos interfaces UART, una SPI y una I²C.
 
-En los [33 bancos de prueba de RoSoC](https://github.com/Rosnnel/RoSoC/tree/main/tb) se comprueban tanto las unidades por separado como las transferencias que realiza el procesador al ejecutar un programa. Los bancos se ejecutan con `make test`. La [historia del sistema](https://github.com/Rosnnel/RoSoC/blob/main/HISTORIA.md) permite comparar la interconexión de las unidades funcionales en las veinte etapas documentadas.
+La interfaz del conversor analógico a digital externo permite adquirir muestras de 12 bits y seleccionar la lectura directa de los datos o el resultado del filtro CIC. Para realizar sumas de productos se dispone de una unidad MAC con un acumulador de 64 bits, independiente de la extensión M del procesador.
+
+Los [33 bancos de prueba](https://github.com/Rosnnel/RoSoC/tree/main/tb) permiten verificar las unidades por separado y las transferencias que realiza el procesador al ejecutar un programa. Se ejecutan con `make test` desde la raíz del repositorio.
 
 ## [ANN Modular](https://github.com/Rosnnel/ANN-Modular-Verilog)
 
@@ -41,6 +43,10 @@ Estos tres módulos conservan la licencia CERN-OHL-S-2.0.
 ## Sistemas embebidos
 
 [Pupi](https://github.com/Rosnnel/pupi-esp32) es una mascota electrónica de bolsillo desarrollada con el microcontrolador ESP32. El proyecto comprende el programa que determina su comportamiento, la interfaz gráfica, la prueba del modelo en el computador y el diseño de la carcasa para impresión en 3D.
+
+## Versiones anteriores de RoSCore y RoSoC
+
+Inicié el desarrollo de RoSCore en agosto de 2025. La primera copia que conservo corresponde a febrero de 2026. En la [historia del procesador](https://github.com/Rosnnel/RoSCore/blob/main/HISTORIA.md) y la [historia del sistema](https://github.com/Rosnnel/RoSoC/blob/main/HISTORIA.md) se pueden consultar las veinte etapas documentadas, comenzando por la más reciente.
 
 Las siguientes condiciones se aplican al texto de este portafolio. Cada proyecto incluye su propia licencia.
 
